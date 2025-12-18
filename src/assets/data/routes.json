@@ -158,6 +158,31 @@
       "submenu": [],
       "roles": ["PERSONNEL"]
     },
+
+     {
+  "path": "/reporting",
+  "title": "Reporting KPIS",
+  "iconType": "feather",
+  "icon": "bar-chart",
+  "class": "",
+  "groupTitle": false,
+  "badge": "",
+  "badgeClass": "",
+  "submenu": [],
+  "roles": ["PERSONNEL", "SUPERADMIN"]
+},
+{
+ "path": "/reportinghebdo",
+  "title": "Reporting Hebdomadaire",
+  "iconType": "feather",
+  "icon": "bar-chart",
+  "class": "",
+  "groupTitle": false,
+  "badge": "",
+  "badgeClass": "",
+  "submenu": [],
+  "roles": ["PERSONNEL", "SUPERADMIN"]
+},
     {
       "path": "/listeNoire",
       "title": "Liste Noire",

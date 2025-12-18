@@ -67,6 +67,15 @@ export const APP_ROUTE: Route[] = [
             path: 'etape',
             loadComponent: () => import('./personnels/etape/etape.component').then(c => c.EtapeComponent)
           },
+           { 
+          path: 'reporting', 
+          loadComponent: () => import('./personnels/reporting/reporting.component').then(c => c.ReportingComponent) 
+        },
+
+        {
+            path: 'reportinghebdo',
+            loadComponent: () => import('./personnels/reportinghebdo/reportinghebdo.component').then(c => c.ReportinghebdoComponent)
+          },
           {
             path: 'listeGlobale',
             loadComponent: () => import('./personnels/etape/liste-affichage/liste-affichage.component').then(c => c.ListeAffichageComponent)
