@@ -18,9 +18,13 @@ export class ReportingComponent implements OnInit {
   filteredParticipants: Participant[] = [];
   entites: string[] = [];
   activites: string[] = [];
+  years: number[] = [];
+
   selectedEntite: string = '';
   selectedActivite: string = '';
+  selectedYear: string = '';
   searchText: string = '';
+
   loading: boolean = false;
   errorMessage: string = '';
 
@@ -32,8 +36,19 @@ export class ReportingComponent implements OnInit {
       next: (data: Participant[]) => {
         this.participants = data;
         this.filteredParticipants = [...data];
+
+        // Remplir les entités et activités uniques
         this.entites = Array.from(new Set(data.map(p => p.entiteNom).filter(n => n)));
         this.activites = Array.from(new Set(data.map(p => p.activiteNom).filter(n => n)));
+
+        // Remplir les années disponibles
+       const allDates = data
+  .map(p => p.dateDebut)
+  .filter((d): d is string => d !== undefined && d !== null) // Type guard
+  .map(d => new Date(d).getFullYear());
+
+        this.years = Array.from(new Set(allDates)).sort((a, b) => b - a);
+
         this.loading = false;
       },
       error: (err) => {
@@ -47,17 +62,22 @@ export class ReportingComponent implements OnInit {
     this.filteredParticipants = this.participants.filter(p => {
       const matchesEntite = !this.selectedEntite || p.entiteNom === this.selectedEntite;
       const matchesActivite = !this.selectedActivite || p.activiteNom === this.selectedActivite;
+      const matchesYear = !this.selectedYear || 
+        (p.dateDebut && new Date(p.dateDebut).getFullYear().toString() === this.selectedYear);
+
       const matchesSearch = !this.searchText || 
         p.nom.toLowerCase().includes(this.searchText.toLowerCase()) ||
         p.prenom.toLowerCase().includes(this.searchText.toLowerCase()) ||
         p.email.toLowerCase().includes(this.searchText.toLowerCase());
-      return matchesEntite && matchesActivite && matchesSearch;
+
+      return matchesEntite && matchesActivite && matchesYear && matchesSearch;
     });
   }
 
   resetFilters(): void {
     this.selectedEntite = '';
     this.selectedActivite = '';
+    this.selectedYear = '';
     this.searchText = '';
     this.applyFilters();
   }

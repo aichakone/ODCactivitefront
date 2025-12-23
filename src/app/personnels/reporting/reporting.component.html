@@ -1,5 +1,4 @@
 <div class="main-content">
-
   <div class="container mt-4">
 
     <!-- Titre -->
@@ -31,13 +30,21 @@
         </div>
 
         <div class="col-md-3">
+          <label class="form-label">Année</label>
+          <select class="form-select" [(ngModel)]="selectedYear" (change)="applyFilters()">
+            <option value="">Toutes les années</option>
+            <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
           <label class="form-label">Rechercher</label>
           <input type="text" class="form-control" [(ngModel)]="searchText" (input)="applyFilters()" placeholder="Nom, prénom ou email">
         </div>
 
-        <div class="col-md-3 d-flex align-items-end gap-2">
-          <button class="btn btn-danger w-100" (click)="resetFilters()">Réinitialiser</button>
-          <button class="btn btn-primary w-100" (click)="downloadExcel()">Télécharger Excel</button>
+        <div class="col-12 d-flex gap-2 mt-2">
+          <button class="btn btn-danger" (click)="resetFilters()">Réinitialiser</button>
+          <button class="btn btn-primary" (click)="downloadExcel()">Télécharger Excel</button>
         </div>
 
       </div>
@@ -86,5 +93,4 @@
     </div>
 
   </div>
-
-</div> 
+</div>

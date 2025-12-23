@@ -158,6 +158,18 @@
       "submenu": [],
       "roles": ["PERSONNEL"]
     },
+    {
+      "path": "/supportactivites",
+      "title": "Support activité",
+      "iconType": "feather",
+      "icon": "map-pin",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "submenu": [],
+      "roles": ["PERSONNEL","SUPERADMIN"]
+    },
 
      {
   "path": "/reporting",
@@ -171,6 +183,7 @@
   "submenu": [],
   "roles": ["PERSONNEL", "SUPERADMIN"]
 },
+
 {
  "path": "/reportinghebdo",
   "title": "Reporting Hebdomadaire",

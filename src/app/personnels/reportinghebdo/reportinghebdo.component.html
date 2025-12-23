@@ -1,0 +1,48 @@
+<h2>Reporting hebdomadaire</h2>
+
+<div class="actions">
+  <button (click)="loadCurrentWeek()">Semaine courante</button>
+  <button (click)="loadPreviousWeek()">Semaine précédente</button>
+  <button (click)="downloadCSV()">⬇️ Télécharger</button>
+</div>
+<div class="table-wrapper">
+<table *ngIf="selectedReport.length > 0" class="table-reporting">
+  <thead>
+    <tr>
+      <th>Formation</th>
+      <th>Description</th>
+      <th>Lieu</th>
+      <th>Salle</th>
+      <th>Objectif</th>
+      <th>Début</th>
+      <th>Fin</th>
+      <th>Durée</th>
+      <th>Cible</th>
+      <th>Participants</th>
+      <th>Femmes</th>
+      <th>Tranche d'âge</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let row of selectedReport">
+      <td>{{ row.formation }}</td>
+      <td>{{ row.description }}</td>
+      <td>{{ row.lieu }}</td>
+      <td>{{ row.salle }}</td>
+      <td>{{ row.objectifFormation }}</td>
+      <td>{{ row.debut }}</td>
+      <td>{{ row.fin }}</td>
+      <td>{{ row.duree }}</td>
+      <td>{{ row.cible }}</td>
+      <td>{{ row.participants }}</td>
+      <td>{{ row.femmesParticipantes }}</td>
+      <td>{{ row.trancheAge }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p *ngIf="selectedReport.length === 0">
+  Aucun résultat.
+</p>

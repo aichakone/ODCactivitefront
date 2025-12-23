@@ -5,12 +5,13 @@ import {catchError, map} from "rxjs/operators";
 import { Router } from '@angular/router';
 import {jwtDecode} from "jwt-decode";
 import {Utilisateur} from "@core/models/Utilisateur";
+import { environment } from 'environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private BASE_URL = 'http://localhost:8089';
+  private BASE_URL = environment.apiUrl;
   //private BASE_URL =  'https://odc-api.onrender.com' ;
   currentUserSubject: BehaviorSubject<Utilisateur & { roles: string[] }>;
   public currentUser: Observable<Utilisateur & { roles: string[] }>;

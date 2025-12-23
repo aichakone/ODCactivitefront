@@ -35,6 +35,12 @@ export const APP_ROUTE: Route[] = [
             path: 'dashboard2',
             loadComponent: () => import('./personnels/dashboard/dashboard.component').then(c => c.DashboardComponent)
           },
+
+          {
+           path: 'supportactivites',
+           loadComponent: () =>
+           import('./personnels/activitysupport/activitysupport.component').then(c => c.ActivitysupportComponent)
+          },
           {
             path: 'activite',
             loadComponent: () => import('./personnels/activity/activity.component').then(c => c.ActivityComponent)
